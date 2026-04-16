@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milk Bill Calculator | Premium Edition</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Animated background particles -->
+    <ul class="particles">
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+        <li class="particle"></li>
+    </ul>
+
+    <div class="container">
+        <div class="glass-panel no-print">
+            <h2>
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    style="color: var(--accent); drop-shadow: 0 0 5px rgba(59, 130, 246, 0.5);">
+                    <path d="M8 2h8"></path>
+                    <path
+                        d="M10 2v3a1 1 0 0 1-1 1h-1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-1a1 1 0 0 1-1-1V2">
+                    </path>
+                    <path d="M6 14h12"></path>
+                </svg>
+                Dairy Entry Point
+            </h2>
+            <div class="form-grid">
+                <div class="input-group">
+                    <label>Member Code (Search)</label>
+                    <div class="input-wrapper">
+                        <svg class="input-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="memberCode" placeholder="Ex: M101" oninput="liveUpdate()">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Member Name</label>
+                    <input type="text" id="memberName" placeholder="Full Name" oninput="liveUpdate()">
+                </div>
+                <div class="input-group">
+                    <label>Milk Quantity (Liters)</label>
+                    <input type="number" id="milkQty" step="0.01" placeholder="Ex: 5.50" oninput="liveUpdate()">
+                </div>
+                <div class="input-group">
+                    <label>Fat Content (%)</label>
+                    <input type="number" id="fat" step="0.01" placeholder="Ex: 6.50" oninput="liveUpdate()">
+                </div>
+                <div class="input-group">
+                    <label>SNF</label>
+                    <input type="number" id="snf" step="0.01" placeholder="Ex: 8.20" oninput="liveUpdate()">
+                </div>
+                <div class="input-group">
+                    <label>Base Rate (for 10.00 Fat)</label>
+                    <input type="number" id="baseRate" value="77.00" oninput="liveUpdate()">
+                </div>
+            </div>
+            <div class="btn-container">
+                <button onclick="generateBill(true)">✨ Generate</button>
+                <button class="btn-print" onclick="window.print()">🖨️ Print</button>
+                <button class="btn-history no-print" onclick="toggleHistory()">📖 History</button>
+                <button class="btn-report no-print" onclick="toggleReport()">📊 Member Report</button>
+            </div>
+        </div>
+
+        <div class="receipt-card" id="bill-preview">
+            <div class="bill-header">
+                <h3>CHAM DAIRY</h3>
+                <p id="bill-dt">Official Receipt</p>
+            </div>
+            <div id="bill-content">
+                <p class="empty-state">Start typing to see live preview...</p>
+            </div>
+        </div>
+    </div>
+
+    <marquee class="designer-marquee no-print" behavior="scroll" direction="left">🌾 Designed By Kancharla Chandra Teja 🌾</marquee>
+
+    <!-- History Modal -->
+    <div id="historyModal" class="modal-overlay hidden no-print">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>📜 Bill History</h2>
+                <button class="close-btn" onclick="toggleHistory()">✖</button>
+            </div>
+            <div class="history-list" id="historyList">
+                <p class="empty-state">No bills generated yet.</p>
+            </div>
+            <button class="btn-clear-history" onclick="clearHistory()">🗑️ Clear History</button>
+        </div>
+    </div>
+
+    <!-- Member Report Modal -->
+    <div id="reportModal" class="modal-overlay hidden no-print">
+        <div class="modal-content glass-panel" style="max-width: 700px;">
+            <div class="modal-header">
+                <h2>📊 Period Report</h2>
+                <button class="close-btn" onclick="toggleReport()">✖</button>
+            </div>
+            
+            <div class="form-grid" style="margin-bottom: 1.5rem;">
+                <div class="input-group">
+                    <label>Member Code</label>
+                    <input type="text" id="reportMemberCode" placeholder="Ex: M101">
+                </div>
+                <div class="input-group">
+                    <label>From Date</label>
+                    <input type="date" id="reportFromDate">
+                </div>
+                <div class="input-group">
+                    <label>To Date</label>
+                    <input type="date" id="reportToDate">
+                </div>
+            </div>
+            <button class="btn-history" style="width: 100%; margin-bottom: 1rem;" onclick="generateReport()">Generate Report</button>
+            
+            <div id="reportOutput" class="hidden">
+                <div class="receipt-card" id="reportPrintArea" style="margin: 0; padding: 1.5rem;">
+                    <!-- Report will be generated here -->
+                </div>
+                <button class="btn-print" style="width: 100%; margin-top: 1rem;" onclick="printReport()">🖨️ Print Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
