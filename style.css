@@ -152,13 +152,62 @@ h2 {
     gap: 1.5rem;
     margin-bottom: 2rem;
 }
+/* Tablet view */
+@media (max-width: 850px) {
+    .btn-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.9rem;
+    }
+    button {
+        flex: none; /* disables desktop flex shrinking */
+        width: 100%;
+    }
+}
 
+/* Mobile view */
+@media (max-width: 650px) {
+    .glass-panel {
+        padding: 0.8rem;
+    }
+
+    .btn-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.7rem;
+    }
+
+    button {
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 0.5rem;
+        width: 100%;
+        text-align: center;
+        line-height: 1.2;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+    }
+}
+
+/* Small mobile */
 @media (max-width: 500px) {
     .form-grid {
         grid-template-columns: 1fr;
     }
-}
 
+    .btn-container {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    .glass-panel {
+        padding: 1rem;
+    }
+}
 .input-group {
     position: relative;
     display: flex;
